@@ -20,7 +20,7 @@ A small Blender add-on that builds a **Great Rhombic Triacontahedron** from 30 i
 3. In the RTK tab, click **Stern erzeugen** (Create star). This adds the object `RTK_Stern` to a new collection, `Rhombentriakontaeder`.
 
 ## Screen Shot (click to visit)
-[![watch](images/screen.jpg)](https://smice-art.github.io/rhombic-studio/)
+[![watch](images/screen.jpg)](https://smice-art.github.io/Rhombic-Studio/)
 
 ## How it works
 
