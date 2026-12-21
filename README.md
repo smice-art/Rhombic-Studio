@@ -53,7 +53,7 @@ A warning appears if the outline crosses itself.
 ## Images
 | Object | Preview |
 | :--- | :--- |
-| <img src="images/21.jpg" width="250"> | <img src="images/2.jpg" width="250"> |
+| <img src="images/3.jpg" width="250"> | <img src="images/2.jpg" width="250"> |
 
 ## Typical workflow
 
