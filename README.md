@@ -72,7 +72,7 @@ A warning appears if the outline crosses itself.
 
 ## Blue Print
 
-![PREVIEW](images/blue.jpg)
+![PREVIEW](images/blue.jpeg)
 
 ## Release Notes
 
