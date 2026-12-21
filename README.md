@@ -3,7 +3,7 @@
 </p>
 
 # Info ⚠️
-Please excuse me regarding the correct mathematical terms; I am unfortunately not a mathematician, so they are sometimes certainly not correct. 
+Please excuse me regarding the correct mathematical terms; I am unfortunately not a mathematician, so they are sometimes certainly not correct. The Addon has a german language menu, please see the translation below to understand.
 
 # Rhomb Studio
 
@@ -20,6 +20,9 @@ A small Blender add-on that builds a **Great Rhombic Triacontahedron** from 30 i
 3. In the RTK tab, click **Stern erzeugen** (Create star). This adds the object `RTK_Stern` to a new collection, `Rhombentriakontaeder`.
 
 ## Screen Shot (click to visit)
+
+Beside the Blender Addon Version you´ll find a a *.HTML version if you are not a Blender User
+
 [![watch](images/screen.jpg)](https://smice-art.github.io/Rhombic-Studio/)
 
 ## How it works
