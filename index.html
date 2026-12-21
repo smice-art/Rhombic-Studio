@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMICE.ART - Rhombentriakontaeder-Studio</title>
+
+<meta name="claudio:search" content="Interaktiver Konstrukteur für das Große Rhombentriakontaeder (Great Rhombic Triacontahedron): Eine S-förmige Kontur auf einer goldenen Raute wird über Griffpunkte und Slider geformt und 30-fach als Three.js-3D-Szene zusammengesetzt. Glasartiges Menü, STL-Export für den 3D-Druck und SVG-Export des Einzelteils für den Lasercut. Erinnert an Sternskulpturen aus gesteckten Holzplatten.">
+
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-102.4 0 1718.5 1718.5'%3E%3Cpath fill='%23e2663e' fill-rule='evenodd' d='m321.9,1498.8l-78.3,-230.8l-79.9,230.8zm196.5,178.9l0,32.7l-217.3,0l0,-32.7l78.3,-9.6l-44.7,-131.8l-183.7,0l-44.7,131l77.5,10.4l0,32.7l-183.7,0l0,-32.7l67.9,-10.4l170.9,-491.2l47.9,0l171.7,494.4zm254.8,-250.8c43.1,0 75.1,-10.5 95.8,-31.6c20.8,-21 31.1,-48.3 31.1,-81.9c0,-31.9 -9.3,-56.6 -28,-73.9c-18.6,-17.3 -48.7,-26 -90.3,-26l-68.7,0c-1.1,34.6 -1.6,69.1 -1.6,103.4c0,34.3 0,71 0,109.8zm261.2,250.8l0,32.7c-7.5,2.7 -16.1,4.7 -26,6c-9.9,1.3 -20.9,2 -33.1,2c-26.1,0 -46.3,-3.7 -60.7,-11.2c-14.4,-7.5 -24,-20.8 -28.8,-39.9l-31.9,-127.8c-3.7,-16 -8.4,-28.9 -14,-38.7c-5.6,-9.9 -12.6,-17.6 -21.2,-23.2c-8.5,-5.6 -18.6,-9.3 -30.4,-11.2c-11.7,-1.9 -25.6,-2.8 -41.5,-2.8l-35.1,0c0,36.2 0,71.1 0,104.6c0,33.5 0.5,67.1 1.6,100.6l74.3,8.8l0,32.7l-226,0l0,-32.7l73.5,-8.8c1.1,-33.5 1.6,-67.5 1.6,-101.8c0,-34.3 0,-69.1 0,-104.2l0,-39.1c0,-34.6 0,-69 0,-103c0,-34.1 -0.5,-68.4 -1.6,-103l-73.5,-8.8l0,-32.7l223.6,0c61.2,0 108.8,12.1 142.6,36.3c33.8,24.2 50.7,57.9 50.7,101c0,16.5 -2.5,32.3 -7.6,47.5c-5.1,15.2 -12.8,28.9 -23.2,41.1c-10.4,12.2 -23.7,22.8 -39.9,31.6c-16.2,8.8 -35.8,15.3 -58.7,19.6c20.2,5.9 37,16.5 50.3,31.9c13.3,15.4 24.2,37.8 32.7,67.1l34.3,117.4zm293.1,-460.9c-1.1,34.1 -1.6,68.3 -1.6,102.6c0,34.3 0,69.1 0,104.2l0,39.1c0,34.6 0,69 0,103c0,34.1 0.5,68.4 1.6,103l81.5,8.8l0,32.7l-242,0l0,-32.7l81.5,-8.8c1.1,-33.5 1.6,-67.5 1.6,-101.8c0,-34.3 0,-69.1 0,-104.2l0,-39.1c0,-34.6 0,-69.1 0,-103.4c0,-34.3 -0.5,-68.8 -1.6,-103.4l-122.2,0l-17.6,102.2l-46.3,0l6.4,-143l439.3,0l5.6,143l-45.5,0l-18.4,-102.2zm-915.5,-103.9l-377.4,-14.8l0,-1098.1l86.9,0l23.3,195c89,2.8 179.1,4.2 270.3,4.2c91.2,0 183.4,0 276.7,0l103.9,0c91.9,0 183,0 273.5,0c90.5,0 181.6,-1.4 273.5,-4.2l23.3,-195l86.9,0l0,1055.7l-377.4,14.8l0,-120.8l269.2,-46.6l0,-500.3c-89,-2.8 -178.1,-4.2 -267.1,-4.2c-89,0 -178.8,0 -269.2,0l0,315.9l203.5,29.7l0,95.4l-502.4,0l0,-95.4l199.3,-27.6l0,-318c-101.8,0 -198.9,0 -291.5,0c-92.6,0 -184.8,1.4 -276.7,4.2l0,542.7l271.4,46.6z'/%3E%3C/svg%3E">
+
+<style>
+:root{--bg1:#e8eeee;--bg2:#bfd3d0;--glass:rgba(255,255,255,.5);--edge:rgba(255,255,255,.75);--ink:#1b2a29;--mut:#566a67;--acc:#2f6f62;--onacc:#fff;--field:rgba(255,255,255,.55);--shadow:rgba(30,60,55,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d1719;--bg2:#1f4140;--glass:rgba(18,34,36,.55);--edge:rgba(255,255,255,.15);--ink:#e5f0ee;--mut:#9ab1ad;--acc:#6fcfb8;--onacc:#0b1f1b;--field:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg1:#0d1719;--bg2:#1f4140;--glass:rgba(18,34,36,.55);--edge:rgba(255,255,255,.15);--ink:#e5f0ee;--mut:#9ab1ad;--acc:#6fcfb8;--onacc:#0b1f1b;--field:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.45)}
+html,body{height:100%;margin:0}
+body{position:relative;overflow:hidden;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(1100px 800px at 68% 35%,var(--bg2),var(--bg1))}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);box-shadow:0 10px 40px var(--shadow)}
+#panel{position:absolute;left:12px;top:12px;bottom:12px;width:340px;overflow:auto;border-radius:22px;padding:14px 16px}
+#panel.off{display:none}
+#tog{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;padding:0;font-size:18px}
+h1{font-size:16px;margin:0}
+.sub{color:var(--mut);font-size:12px;margin:2px 0 10px}
+#prof{width:100%;height:290px;display:block;touch-action:none;cursor:crosshair;border-radius:14px;background:var(--field);border:1px solid var(--edge)}
+#sliders,#lsl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0}
+.sl{display:grid;grid-template-columns:1fr 62px;gap:2px 6px;align-items:center}
+.sl input[type=range]{grid-column:1/3;width:100%;accent-color:var(--acc);margin:0}
+.sl label{font-size:12px;color:var(--mut)}
+input[type=number],select{background:var(--field);border:1px solid var(--edge);color:var(--ink);border-radius:8px;padding:3px 6px;font:inherit;width:100%;box-sizing:border-box}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.row label{display:flex;align-items:center;gap:5px}
+.row input[type=number]{width:62px}
+button{background:var(--field);border:1px solid var(--edge);color:var(--ink);border-radius:11px;padding:7px 12px;font:inherit;cursor:pointer}
+button.p{background:var(--acc);color:var(--onacc);border-color:transparent}
+#stat,#msg{font-size:12px;color:var(--mut)}
+details{margin:10px 0;border-top:1px solid var(--edge);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+.sl output{font-size:12px;text-align:right;color:var(--mut)}
+input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--edge);border-radius:6px;background:none}
+.chk{display:flex;align-items:center;gap:5px;margin:6px 0}
+@media (max-width:760px){#panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:52%}#tog{top:8px;right:8px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<button id="tog" class="glass" title="Menü ein/aus">◐</button>
+<div id="panel" class="glass">
+  <h1>Rhombentriakontaeder-Studio</h1>
+  <div class="sub">Großes Rhombentriakontaeder · 30 Teile · Dicke mit Gehrung</div>
+  <canvas id="prof"></canvas>
+  <div id="sliders"></div>
+  <div class="row">
+    <label>Dicke nach <select id="dir"><option value="in">innen</option><option value="mid">beiden Seiten</option><option value="out">außen</option></select></label>
+    <label>Teil <input id="sel" type="number" min="1" max="30" value="1"></label>
+  </div>
+  <div class="row">
+    <label><input id="rh" type="checkbox" checked> volle Raute</label>
+    <label><input id="spin" type="checkbox"> drehen</label>
+    <label><input id="edg" type="checkbox" checked> Kanten</label>
+  </div>
+  <details open><summary>Farbe &amp; Licht</summary>
+    <div class="row">
+      <label>Farbe <select id="col"><option value="grp">5 Gruppen</option><option value="bunt">Bunt (30)</option><option value="mono">Einfarbig</option></select></label>
+      <label>Grund <input id="base" type="color" value="#e3c99a"></label>
+      <label>Ansicht <select id="thm"><option value="">Auto</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+    </div>
+    <div id="lsl"></div>
+    <label class="chk"><input id="follow" type="checkbox" checked> Licht folgt der Kamera</label>
+  </details>
+  <details open><summary>Export</summary>
+    <div class="row">
+      <label>Umfang <select id="scope"><option value="all">Gesamtes Objekt</option><option value="one">Gewähltes Teil (in Position)</option><option value="flat">Gewähltes Teil (flach)</option><option value="zip">Alle 30 einzeln (ZIP)</option></select></label>
+      <label>Größe mm <input id="size" type="number" min="10" max="1000" value="100"></label>
+    </div>
+    <div class="row">
+      <button id="rst">Zurücksetzen</button>
+      <button id="stl" class="p">STL / ZIP</button>
+      <button id="svg" class="p">SVG (Einzelteil)</button>
+    </div>
+  </details>
+  <div id="stat"></div><div id="msg"></div>
+  <p class="sub">Punkte im Profil ziehen oder Slider nutzen. T und E gleiten auf der Kante, die Kontur bleibt 180°-punktsymmetrisch. Mit Dicke werden die Stöße auf Gehrung geschnitten; „Gehrung auslaufen“ blendet den Versatz an T weich in die Kurve.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PHI=(1+Math.sqrt(5))/2, A=1/PHI, D=1/(PHI*PHI);
+/* ---------- Parameter ---------- */
+const DEF={s:.22141,e:.47815,wx:.0417,wy:-.0291,cx:.35063,cy:.37955,fx:-.0529,fy:-.5666,t:0,b:10};
+const P={...DEF};
+const CFG=[
+ ['s','Spitze gerade','尖部直线比例',.02,.6,.001],['e','E auf Kante','E点沿边位置',.05,.95,.001],
+ ['wx','W · x','W点X坐标',-.4,.4,.001],['wy','W · y','W点Y坐标',-.4,.4,.001],
+ ['cx','C · x','C点X坐标',-.2,.9,.001],['cy','C · y','C点Y坐标',-.2,1,.001],
+ ['fx','F · x','F点X坐标',-.6,.6,.001],['fy','F · y','F点Y坐标',-.95,0,.001],
+ ['t','Dicke','',0,.08,.002],['b','Gehrung auslaufen','',0,15,.5]];
+/* ---------- Kontur (Koordinaten: Raute mit Ecken (0,±1), (±0,618;0)) ---------- */
+function bez(p0,p1,p2,p3,n=24){const o=[];for(let i=1;i<=n;i++){const u=i/n,v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,d=u*u*u;o.push([a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0],a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]]);}return o;}
+const edge=t=>[A*t,1-t];
+function hp(){return{T:edge(P.s),E:edge(P.e),C:[P.cx,P.cy],W:[P.wx,P.wy],F:[P.fx,P.fy]};}
+function outline(){
+ const {T,E,C,W,F}=hp(),T2=[A*P.s,-(1-P.s)];
+ const c1=[W[0]+(W[0]-C[0])*.6,W[1]+(W[1]-C[1])*.6], c2=[F[0]+(F[0]-T2[0])*.5,F[1]+(F[1]-T2[1])*.5];
+ const H=[[0,1],T,...bez(T,E,C,W),...bez(W,c1,c2,F),T2,[0,-1]];
+ const N=H.map(p=>[-p[0],-p[1]]);           // 180°-Drehung
+ return H.concat(N.slice(1,-1));
+}
+function simple(p){const n=p.length,cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;
+  const a=p[i],b=p[(i+1)%n],c=p[j],d=p[(j+1)%n];
+  if(cr(a,b,c)*cr(a,b,d)<0&&cr(c,d,a)*cr(c,d,b)<0)return false;}return true;}
+/* ---------- Ikosaeder-Drehgruppe -> 30 Ebenen ---------- */
+const mul=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j]);return r;};
+function rot(ax,th){const l=Math.hypot(...ax),[x,y,z]=ax.map(v=>v/l),c=Math.cos(th),s=Math.sin(th),k=1-c;
+ return[c+x*x*k,x*y*k-z*s,x*z*k+y*s, y*x*k+z*s,c+y*y*k,y*z*k-x*s, z*x*k-y*s,z*y*k+x*s,c+z*z*k];}
+const gens=[rot([0,1,PHI],2*Math.PI/5),rot([0,0,1],Math.PI)];
+const key=m=>m.map(v=>Math.round(v*1e3)).join(',');
+const seen=new Map(),q=[[1,0,0,0,1,0,0,0,1]];seen.set(key(q[0]),q[0]);
+while(q.length){const m=q.pop();for(const g of gens){const n=mul(m,g),k=key(n);if(!seen.has(k)){seen.set(k,n);q.push(n);}}}
+const R=[],ns=new Set();
+for(const m of seen.values()){const k=[m[2],m[5],m[8]].map(v=>Math.round(v*1e3)).join(',');if(!ns.has(k)){ns.add(k);R.push(m);}}
+const mf=m=>{const M=new THREE.Matrix4().set(m[0],m[1],m[2],0,m[3],m[4],m[5],0,m[6],m[7],m[8],0,0,0,0,1);M.setPosition(m[2]*D,m[5]*D,m[8]*D);return M;};
+/* ---------- Three.js ---------- */
+const stage=$('stage'),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,60);
+cam.position.set(3.2,2.2,3.6);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.outputEncoding=THREE.sRGBEncoding;stage.appendChild(ren.domElement);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.autoRotateSpeed=1.4;
+sc.add(cam);
+const hemi=new THREE.HemisphereLight(0xffffff,0x667777,.85);sc.add(hemi);
+const l1=new THREE.DirectionalLight(0xffffff,.9),l2=new THREE.DirectionalLight(0xffffff,.45);sc.add(l1,l2);
+const LCFG=[['li','Lichtstärke',0,2.5,.9,.05],['am','Umgebung',0,2,.85,.05],['az','Azimut °',-180,180,35,1],['el','Höhe °',-90,90,40,1],['ro','Rauheit',.1,1,.55,.05]],L={};
+function light(){const f=$('follow').checked,r=Math.PI/180,az=L.az*r,el=L.el*r,
+ v=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(8);
+ (f?cam:sc).add(l1,l2);l1.position.copy(v);l2.position.copy(v).negate().multiplyScalar(.7);
+ l1.intensity=L.li;l2.intensity=L.li*.5;hemi.intensity=L.am;mats.forEach(m=>m.roughness=L.ro);}
+const mats=R.map(()=>new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.55,metalness:.05}));
+const grp=new THREE.Group();sc.add(grp);
+const lmat=new THREE.LineBasicMaterial({color:0x222222,transparent:true,opacity:.55});
+const pieces=R.map((m,i)=>{const o=new THREE.Mesh(new THREE.BufferGeometry(),mats[i]);o.applyMatrix4(mf(m));
+ const ln=new THREE.LineSegments(new THREE.BufferGeometry(),lmat);o.add(ln);o.userData.ln=ln;grp.add(o);return o;});
+const ov=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[0,1],[A,0],[0,-1],[-A,0]].map(p=>new THREE.Vector2(p[0],p[1])))),
+ new THREE.MeshBasicMaterial({color:0x4c7fd0,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+ov.matrixAutoUpdate=false;sc.add(ov);
+/* 30 Normalen -> 5 Gruppen zu je 6 Platten (orthogonale Dreiergruppen der 2-zähligen Achsen) */
+const GRP=(()=>{const p=R.map((_,i)=>i),f=x=>p[x]===x?x:(p[x]=f(p[x]));
+ R.forEach((a,i)=>R.forEach((b,j)=>{if(i!==j&&Math.abs(a[2]*b[2]+a[5]*b[5]+a[8]*b[8])<1e-6)p[f(i)]=f(j);}));
+ const ids=[...new Set(R.map((_,i)=>f(i)))];return R.map((_,i)=>ids.indexOf(f(i)));})();
+const PAL=['#d8b86a','#5fa39a','#c9705f','#7488c6','#98bf74'];
+function recolor(){const md=$('col').value,sel=+$('sel').value-1,b=$('base').value;
+ mats.forEach((m,i)=>m.color.set(i===sel?'#f26b3a':md==='bunt'?`hsl(${(i*47)%360},50%,60%)`:md==='grp'?PAL[GRP[i]]:b));}
+function setSel(){let v=Math.min(30,Math.max(1,Math.round(+$('sel').value||1)));ov.visible=$('rh').checked;
+ ov.matrix.copy(mf(R[v-1]));ov.matrixWorldNeedsUpdate=true;recolor();}
+function build(){
+ const RG=rings(),g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(tris(0,true,RG),3));g.computeVertexNormals();
+ const old=pieces[0].geometry,oe=pieces[0].userData.ln.geometry,eg=new THREE.EdgesGeometry(g,20);
+ pieces.forEach(o=>{o.geometry=g;o.userData.ln.geometry=eg;});old.dispose();oe.dispose();
+}
+/* ---------- 2D-Profil-Editor ---------- */
+const cv=$('prof'),g2=cv.getContext('2d');let V={w:1,h:1,k:1},ok=true,drag=null;
+function draw(){
+ const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+ if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+ const w=r.width,h=r.height,k=Math.min(h/2*.9,w/2/A*.9),cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink'),acc=cs.getPropertyValue('--acc');
+ const X=x=>w/2+x*k,Y=y=>h/2-y*k;
+ g2.setTransform(d,0,0,d,0,0);g2.clearRect(0,0,w,h);
+ g2.setLineDash([5,4]);g2.strokeStyle=ink;g2.globalAlpha=.45;g2.lineWidth=1;g2.beginPath();
+ [[0,1],[A,0],[0,-1],[-A,0]].forEach(([x,y],i)=>g2[i?'lineTo':'moveTo'](X(x),Y(y)));g2.closePath();g2.stroke();g2.setLineDash([]);g2.globalAlpha=1;
+ g2.beginPath();outline().forEach(([x,y],i)=>g2[i?'lineTo':'moveTo'](X(x),Y(y)));g2.closePath();
+ g2.fillStyle='rgba(217,164,65,.55)';g2.fill();g2.strokeStyle=ok?acc:'#d33';g2.lineWidth=1.6;g2.stroke();
+ g2.font='12px system-ui';
+ for(const [n,[x,y]] of Object.entries(hp())){g2.beginPath();g2.arc(X(x),Y(y),7,0,6.283);g2.fillStyle='rgba(255,255,255,.88)';g2.fill();g2.strokeStyle=acc;g2.lineWidth=2;g2.stroke();g2.fillStyle=ink;g2.fillText(n,X(x)+10,Y(y)-8);}
+ V={w,h,k};
+}
+const wp=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-V.w/2)/V.k,(V.h/2-(e.clientY-r.top))/V.k];};
+cv.onpointerdown=e=>{const[x,y]=wp(e);let best=null,bd=18/V.k;
+ for(const[n,p]of Object.entries(hp())){const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<bd){bd=dd;best=n;}}
+ if(best){drag=best;cv.setPointerCapture(e.pointerId);}};
+cv.onpointermove=e=>{if(!drag)return;const[x,y]=wp(e),pr=(A*x+1-y)/(A*A+1);
+ if(drag==='T')set('s',pr);else if(drag==='E')set('e',pr);
+ else{const m={C:['cx','cy'],W:['wx','wy'],F:['fx','fy']}[drag];set(m[0],x);set(m[1],y);}};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;};
+/* ---------- Slider ---------- */
+const ui={};
+CFG.forEach(([k,l,zh,lo,hi,st])=>{const row=document.createElement('div');row.className='sl';if(zh)row.title=zh;
+ row.innerHTML=`<label>${l}</label><input type="number" step="${st}" min="${lo}" max="${hi}"><input type="range" step="${st}" min="${lo}" max="${hi}">`;
+ const[n,r]=row.querySelectorAll('input');ui[k]={n,r};[n,r].forEach(i=>i.oninput=()=>set(k,parseFloat(i.value)));$('sliders').append(row);});
+function set(k,v){const c=CFG.find(a=>a[0]===k);if(!isFinite(v))return;P[k]=Math.round(Math.min(c[4],Math.max(c[3],v))*1e5)/1e5;upd();}
+let pend=false;
+function upd(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;
+ for(const k in ui){ui[k].r.value=P[k];if(document.activeElement!==ui[k].n)ui[k].n.value=P[k];}
+ const pts=outline();ok=simple(pts);draw();build();
+ $('stat').textContent=`${R.length} Teile · Kontur ${ok?'gültig':'⚠ überschneidet sich selbst'}`;});}
+/* ---------- Export ---------- */
+async function save(name,data){
+ try{const dl=window.claudio&&claudio.use?await claudio.use('downloads'):null;if(dl){await dl.save({filename:name,data});return;}}
+ catch(e){if(e&&e.code==='declined')return;$('msg').textContent='Speichern nicht möglich: '+(e.message||e.code);return;}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* Ohr-Triangulierung, die Punkte auf geraden Kanten behält (earcut würde sie entfernen) */
+function ear(p){const idx=p.map((_,i)=>i),out=[],cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const inT=(a,b,c,x)=>cr(a,b,x)>=-1e-12&&cr(b,c,x)>=-1e-12&&cr(c,a,x)>=-1e-12;
+ while(idx.length>3){let hit=false;const n=idx.length;
+  for(let i=0;i<n&&!hit;i++){const ia=idx[(i+n-1)%n],ib=idx[i],ic=idx[(i+1)%n],a=p[ia],b=p[ib],c=p[ic];
+   if(cr(a,b,c)<=1e-12)continue;
+   if(idx.some(j=>j!==ia&&j!==ib&&j!==ic&&inT(a,b,c,p[j])))continue;
+   out.push([ia,ib,ic]);idx.splice(i,1);hit=true;}
+  if(!hit){out.push([idx[n-1],idx[0],idx[1]]);idx.splice(0,1);}}
+ out.push([idx[0],idx[1],idx[2]]);return out;}
+/* ---------- Dicke mit Gehrung ----------
+   Liegt ein Konturpunkt auf mehreren Platten (gemeinsame Kante: 2, Spitze: 3), wird der
+   versetzte Punkt als Schnitt der versetzten Ebenen aller beteiligten Platten berechnet.
+   So schließen die Stöße bei jeder Dicke sauber. Am Kantenende T läuft der Gehrungsversatz
+   über "Gehrung auslaufen" × Versatz weich (Kosinus) in die freie S-Kurve aus. */
+const v3={dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],add:(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
+function solve(rows,rhs){const M=[0,0,0,0,0,0,0,0,0],b=[0,0,0];      // kleinste Quadrate, 3×3
+ rows.forEach((n,q)=>{for(let r=0;r<3;r++){for(let c=0;c<3;c++)M[3*r+c]+=n[r]*n[c];b[r]+=n[r]*rhs[q];}});
+ const det=m=>m[0]*(m[4]*m[8]-m[5]*m[7])-m[1]*(m[3]*m[8]-m[5]*m[6])+m[2]*(m[3]*m[7]-m[4]*m[6]),d=det(M);
+ return[0,1,2].map(c=>{const m=M.slice();for(let r=0;r<3;r++)m[3*r+c]=b[r];return det(m)/d;});}
+function rings(){
+ let p=outline(),ar=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];ar+=a[0]*b[1]-b[0]*a[1];});if(ar<0)p=p.slice().reverse();
+ const k=p.length,t=P.t,z0={in:-t,mid:-t/2,out:0}[$('dir').value],z1=z0+t,N=R.map(m=>[m[2],m[5],m[8]]);
+ const W=R.map(m=>p.map(q=>[m[0]*q[0]+m[1]*q[1]+m[2]*D,m[3]*q[0]+m[4]*q[1]+m[5]*D,m[6]*q[0]+m[7]*q[1]+m[8]*D]));
+ if(!(t>0))return{k,R:W.map(w=>[w])};
+ const key=v=>v.map(x=>Math.round(x*1e4)).join(','),share=new Map(),canon=new Map();
+ W.forEach((w,i)=>w.forEach((v,j)=>{const kk=key(v);if(!share.has(kk)){share.set(kk,new Set());canon.set(kk,v);}share.get(kk).add(i);w[j]=canon.get(kk);}));
+ const off=(i,v,h)=>{const pl=[...share.get(key(v))].sort((a,b)=>a-b);if(pl.length===1)return v3.add(v,N[i],h);
+  const rows=pl.map(j=>N[j]),rhs=pl.map(j=>v3.dot(N[j],v)+h);
+  if(pl.length===2){const e=v3.cross(N[pl[0]],N[pl[1]]),l=Math.hypot(...e);rows.push(e.map(x=>x/l));rhs.push(v3.dot(e,v)/l);}
+  return solve(rows,rhs);};
+ const level=(i,h)=>{const V=W[i],out=V.map(v=>off(i,v,h));if(!h||!(P.b>0))return out;
+  const cnt=V.map(v=>share.get(key(v)).size);
+  for(let j=0;j<k;j++){if(cnt[j]!==2)continue;
+   const d=v3.add(out[j],v3.add(V[j],N[i],h),-1),L=P.b*Math.hypot(...d);if(L<1e-9)continue;
+   for(const st of[-1,1]){if(cnt[(j+st+k)%k]!==1)continue;let acc=0,a=j;
+    for(;;){const b=(a+st+k)%k;if(cnt[b]!==1)break;acc+=Math.hypot(V[b][0]-V[a][0],V[b][1]-V[a][1],V[b][2]-V[a][2]);if(acc>=L)break;
+     out[b]=v3.add(out[b],d,.5+.5*Math.cos(Math.PI*acc/L));a=b;}}}
+  return out;};
+ return{k,R:W.map((_,i)=>[level(i,z0),level(i,z1)])};
+}
+/* Dreiecke einer Platte: flat=true in Plattenlage (lokal), sonst in Position */
+function tris(j,flat,RG){const m=R[j],rg=RG.R[j],k=RG.k,o=[];
+ const loc=p=>[m[0]*p[0]+m[3]*p[1]+m[6]*p[2],m[1]*p[0]+m[4]*p[1]+m[7]*p[2],m[2]*p[0]+m[5]*p[1]+m[8]*p[2]-D];
+ const w=flat?loc:(p=>p),add=(a,b,c)=>o.push(...w(a),...w(b),...w(c));
+ if(rg.length===1){const r=rg[0];for(const[a,b,c]of ear(r.map(loc)))add(r[a],r[b],r[c]);return o;}
+ const[lo,hi]=rg;
+ for(const[a,b,c]of ear(hi.map(loc)))add(hi[a],hi[b],hi[c]);
+ for(const[a,b,c]of ear(lo.map(loc)))add(lo[a],lo[c],lo[b]);
+ for(let i=0;i<k;i++){const n=(i+1)%k;add(lo[i],lo[n],hi[n]);add(lo[i],hi[n],hi[i]);}
+ return o;}
+function stl(f,k,name){const n=f.length/9,buf=new ArrayBuffer(84+50*n),dv=new DataView(buf),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+ new TextEncoder().encodeInto('rhombtri '+name,new Uint8Array(buf,0,80));dv.setUint32(80,n,true);let o=84;
+ for(let i=0;i<n;i++){const t=f.slice(i*9,i*9+9).map(x=>x*k);a.set(t[0],t[1],t[2]);b.set(t[3],t[4],t[5]);c.set(t[6],t[7],t[8]);
+  const nn=b.sub(a).cross(c.sub(a)).normalize();[nn.x,nn.y,nn.z,...t].forEach(x=>{dv.setFloat32(o,x,true);o+=4;});o+=2;}
+ return buf;}
+/* minimaler ZIP-Schreiber (ohne Kompression) */
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t.push(c>>>0);}return t;})();
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return (~c)>>>0;};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0,cs=0;
+ for(const f of files){const nm=enc.encode(f.name),c=crc(f.data),n=f.data.length;
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);
+  parts.push(h.buffer,nm,f.data);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint32(16,c,true);e.setUint32(20,n,true);e.setUint32(24,n,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(e.buffer,nm);off+=30+nm.length+n;cs+=46+nm.length;}
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,end.buffer],{type:'application/zip'});}
+$('stl').onclick=()=>{const k=$('size').value/2,md=$('scope').value,i=Math.min(30,Math.max(1,Math.round(+$('sel').value||1)))-1,nm=j=>'teil_'+String(j+1).padStart(2,'0');
+ const RG=rings(),pl=(j,f)=>tris(j,f,RG);$('msg').textContent='';
+ if(md==='all')return save('rhombentriakontaeder.stl',stl(R.flatMap((_,j)=>pl(j,false)),k,'gesamt'));
+ if(md==='one')return save(nm(i)+'.stl',stl(pl(i,false),k,nm(i)));
+ if(md==='flat')return save(nm(i)+'_flach.stl',stl(pl(i,true),k,nm(i)));
+ save('rhombentriakontaeder_teile.zip',zip(R.map((_,j)=>({name:nm(j)+'.stl',data:new Uint8Array(stl(pl(j,false),k,nm(j)))}))));};
+$('svg').onclick=()=>{const s=$('size').value/2,w=2*A*s,h=2*s;
+ const d=outline().map(([x,y],i)=>(i?'L':'M')+(x*s).toFixed(3)+' '+(-y*s).toFixed(3)).join('')+'Z';
+ save('einzelteil.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${w.toFixed(2)}mm" height="${h.toFixed(2)}mm" viewBox="${-w/2} ${-h/2} ${w} ${h}"><path d="${d}" fill="none" stroke="#f00" stroke-width="0.1"/></svg>`);};
+/* ---------- UI-Verdrahtung ---------- */
+$('sel').oninput=setSel;$('rh').onchange=setSel;$('col').onchange=recolor;
+$('spin').onchange=()=>{ctl.autoRotate=$('spin').checked;};
+$('rst').onclick=()=>{Object.assign(P,DEF);upd();};
+$('tog').onclick=()=>{$('panel').classList.toggle('off');resize();};
+function resize(){const w=stage.clientWidth,h=stage.clientHeight,pn=$('panel'),on=!pn.classList.contains('off'),wide=innerWidth>760;
+ ren.setSize(w,h);cam.aspect=w/h;
+ cam.setViewOffset(w,h,-(on&&wide?pn.offsetWidth+24:0)/2,(on&&!wide?pn.offsetHeight:0)/2,w,h);cam.updateProjectionMatrix();draw();}
+addEventListener('resize',resize);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
+(function loop(){requestAnimationFrame(loop);ctl.update();ren.render(sc,cam);})();
+LCFG.forEach(([k,l,lo,hi,df,st])=>{L[k]=df;const d=document.createElement('div');d.className='sl';
+ d.innerHTML=`<label>${l}</label><output>${df}</output><input type="range" min="${lo}" max="${hi}" step="${st}" value="${df}">`;
+ const r=d.querySelector('input'),o=d.querySelector('output');r.oninput=()=>{L[k]=+r.value;o.textContent=r.value;light();};$('lsl').append(d);});
+$('follow').onchange=light;$('base').oninput=recolor;
+$('thm').onchange=()=>{const v=$('thm').value;if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;draw();};
+$('edg').onchange=()=>{lmat.visible=$('edg').checked;};
+$('dir').onchange=()=>upd();
+light();setSel();resize();upd();
+</script>
+</body>
+</html>
