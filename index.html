@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Swirlhedra</title>
-<meta name="claude:search" content="Swirlhedra: interaktiver Konstrukteur für S-Platten-Skulpturen nach George Hart. Eine punktsymmetrische S-Kontur wird über Griffpunkte geformt und nach Polyeder-Symmetrie verteilt: Würfel (6), Rhombendodekaeder (12), Triakontaeder und großer Stern (30), Mediales Triakontaeder (30), fünf Würfel (30). Dicke mit Gehrung, Presets als JSON (kompatibel mit dem Blender-Add-on), STL- und SVG-Export, Oberfläche Deutsch/Englisch.">
+<title>SMICE.ART - Swirlhedra</title>
+<meta name="claudio:search" content="Swirlhedra: interaktiver Konstrukteur für S-Platten-Skulpturen nach George Hart. Eine punktsymmetrische S-Kontur wird über Griffpunkte geformt und nach Polyeder-Symmetrie verteilt: Würfel (6), Rhombendodekaeder (12), Triakontaeder und großer Stern (30), Mediales Triakontaeder (30), fünf Würfel (30). Dicke mit Gehrung, Presets als JSON (kompatibel mit dem Blender-Add-on), STL- und SVG-Export, Oberfläche Deutsch/Englisch.">
 <style>
 :root{--bg1:#e8eeee;--bg2:#bfd3d0;--glass:rgba(255,255,255,.5);--edge:rgba(255,255,255,.75);--ink:#1b2a29;--mut:#566a67;--acc:#2f6f62;--onacc:#fff;--field:rgba(255,255,255,.55);--shadow:rgba(30,60,55,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d1719;--bg2:#1f4140;--glass:rgba(18,34,36,.55);--edge:rgba(255,255,255,.15);--ink:#e5f0ee;--mut:#9ab1ad;--acc:#6fcfb8;--onacc:#0b1f1b;--field:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.45)}}
@@ -352,7 +352,7 @@ function presetButtons(){const h=$('dpre');h.innerHTML='';
 
 /* ---------- Export ---------- */
 async function save(name,data){
- try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data});return;}}
+ try{const dl=window.claudio&&claudio.use?await claudio.use('downloads'):null;if(dl){await dl.save({filename:name,data});return;}}
  catch(e){if(e&&e.code==='declined')return;$('msg').textContent=tr('saveFail')+(e.message||e.code);return;}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
