@@ -5,19 +5,21 @@
 # Info ⚠️
 Please excuse me regarding the correct mathematical terms; I am unfortunately not a mathematician, so they are sometimes certainly not correct. The Addon has a german language menu, please see the translation below to understand.
 
-# Rhomb Studio
+# Swirlhedra
 
-A small Blender add-on that builds S-plate sculptures in the spirit of George Hart's *Frabjous*. You shape one plate, and the add-on places all copies by polyhedral symmetry. It gives them thickness with clean mitred joints and can merge everything into one solid that is ready for 3D printing.
+A Blender extension that builds S-plate sculptures in the spirit of George Hart's *Frabjous*. You shape one plate, and the add-on places all copies by polyhedral symmetry. It gives them thickness with clean mitred joints and can merge everything into one solid that is ready for 3D printing.
 
 - **Blender:** 4.2 or newer (tested on 4.5 LTS and 5.3)
-- **File:** `rtk_studio.py` (one file)
-- **Panel:** 3D Viewport › Sidebar (`N`) › **RTK** tab
+- **Panel:** 3D Viewport › Sidebar (`N`) › **Swirlhedra** tab
+- **UI language:** EN / DE toggle in the panel header
+- **License:** GPL-3.0-or-later
 
 ## Install
 
-1. *Edit › Preferences › Add-ons* › top-right menu › **Install from Disk…**
-2. Choose `rtk_studio.py` and enable **Rhomb Studio**.
-3. In the RTK tab, click **Stern erzeugen** (Create star). This adds the object `RTK_Stern` to a new collection, `Rhombentriakontaeder`.
+- From Blender: *Edit › Preferences › Get Extensions*, search for **Swirlhedra** and click **Install**.
+- From a file: download `swirlhedra-1.0.0.zip`, then *Edit › Preferences › Get Extensions* › top-right menu › **Install from Disk…**
+
+In the Swirlhedra tab, click **Create star**. This adds the object `Swirlhedra` to the active collection.
 
 ## Screen Shot (click to visit)
 
@@ -27,19 +29,19 @@ Beside the Blender Addon Version you´ll find a a *.HTML version if you are not 
 
 ## How it works
 
-Each plate is cut from a golden rhombus. Its long diagonal is 2 and its short diagonal is 2/φ. The cut is an S-curve with **180° point symmetry**. The plate sits at distance **1/φ²** from the centre, and the 60 rotations of the icosahedral group place it in **30 orientations**.
+Each plate is cut from a rhombus whose long diagonal is 2. The cut is an S-curve with **180° point symmetry**. Plates sit on the **2-fold axes** of a rotation group, at distance **D** from the centre. Because every plate is 180°-symmetric, the number of plates is the number of rotations ÷ 2.
 
-Plates never get welded. Wherever plates touch, the thickness is cut on a mitre:
+Plates are never welded. Wherever plates touch, the thickness is cut on a mitre:
 
-- **2 plates** share each straight tip segment (60 joints).
-- **3 plates** meet at each tip (20 vertices).
+- **2 plates** share each straight tip segment.
+- **3 or more plates** meet at each tip.
 
 ## Controls
 
 | Section | Control | What it does |
 |---|---|---|
 | Presets | **Load preset…** | Lists your saved presets with their base form; click one to load it. |
-| | Name + **Save** / **Delete** | Saves all settings under the name, or deletes that preset. Presets are JSON files in Blender's user folder (`scripts/presets/rhomb_studio`) and work in every .blend file. |
+| | Name + **Save** / **Delete** | Saves all settings under the name, or deletes that preset. Presets are JSON files in the extension's user folder and work in every .blend file. |
 | | **Import / Export** | Exchange presets as `.json` files – the same format the HTML studio uses. |
 | Outline | **Straight tip** (`s`) | Length of the straight segment at each tip. This sets point **T** on the rhombus edge. |
 | | **Edge handle E** (`e`) | Bézier handle **E**. It slides along the rhombus edge. |
@@ -53,15 +55,17 @@ Plates never get welded. Wherever plates touch, the thickness is cut on a mitre:
 | | **Scale** | Overall scale. The rhombus is 2 × scale tall. |
 | | **Auto Smooth** + angle | Smooth shading, with edges above the angle kept sharp. |
 | | **Colour** | **Groups** (mutually orthogonal plates), **Single**, or **Outer / Edge / Inner**. The layer colours are editable. |
-| Bevel | **Bevel edges** | Adds a Bevel modifier (`RTK_Bevel`, angle limit 30°) that rounds the plate edges. Use this instead of Subdivision Surface. |
+| Bevel | **Bevel edges** | Adds a Bevel modifier (`Swirl_Bevel`, angle limit 30°) that rounds the plate edges. Use this instead of Subdivision Surface. |
 | | **Width / Segments** | Bevel width and number of segments. |
-| Output | **Create print version** | Makes the copy `RTK_Stern_Druck`, with all plates merged by an exact boolean into one closed, manifold mesh. |
+| Output | **Create print version** | Makes a copy (`…_print`) with all plates merged by an exact boolean into one closed, manifold mesh. With Bevel edges on, the merged solid is bevelled afterwards, so the joints stay closed. |
 
 A warning appears if the outline crosses itself.
 
 ## Images
 | Object | Preview |
 | :--- | :--- |
+| <img src="images/3.jpg" width="250"> | <img src="images/2.jpg" width="250"> |
+| <img src="images/3.jpg" width="250"> | <img src="images/2.jpg" width="250"> |
 | <img src="images/3.jpg" width="250"> | <img src="images/2.jpg" width="250"> |
 
 ## Typical workflow
@@ -72,13 +76,16 @@ A warning appears if the outline crosses itself.
 
 ## Tips
 
-- Everything is regenerated from the parameters. Don't edit `RTK_Stern` by hand, because the next change overwrites it.
-- **No Subdivision Surface.** Each plate face is one large n-gon, and OpenSubdiv can crash Blender on it. The add-on switches off any Subdivision modifier on `RTK_Stern` automatically and shows a warning; use **Bevel edges** instead.
+- Everything is regenerated from the parameters. Don't edit the `Swirlhedra` object by hand, because the next change overwrites it.
+- **No Subdivision Surface.** Each plate face is one large n-gon, and OpenSubdiv can crash Blender on it. The add-on switches off any Subdivision modifier on the generated object automatically and shows a warning; use **Bevel edges** instead.
 - With Bevel edges on, the print version takes more time and memory, especially at high curve resolution.
-- For rendering, use `RTK_Stern`. Use the merged print version only for printing.
-- The companion **HTML studio** (`Rhombentriakontaeder-Studio4.html`) covers the original 30-plate star with mitre and run-out, plus STL and SVG export. It saves presets in the browser and exports/imports the same JSON files: a preset from the browser loads 1:1 in Blender; a Blender preset with another base form or plane distance loads its outline and thickness in the browser.
-- Presets live per Blender version. After an upgrade, copy the `rhomb_studio` folder (button **Open preset folder** in the preset menu) or re-import the files.
+- For rendering, use the generated object. Use the merged print version only for printing.
+- The companion **HTML studio** (`Swirlhedra.html`, one file, runs in any browser) is the same tool for people without Blender: all five base forms, plane distance D with the named presets, outline editor, mitred thickness with run-out, presets (stored in the browser, exchanged as the same JSON files), EN/DE, STL (whole object, single part, flat part or all parts as ZIP) and SVG of the outline for laser cutting. Its geometry matches the add-on vertex for vertex. Bevel, Auto Smooth and the merged print version are Blender-only.
+- **Open preset folder** (in the preset menu) shows where your presets are, e.g. to back them up or share them.
 
+## Credits
+
+Inspired by the S-plate sculptures of George W. Hart. Made by smice.art – source and issues: https://github.com/smice-art/Rhombic-Studio
 ## Blue Print
 
 ![PREVIEW](images/blue.jpeg)
