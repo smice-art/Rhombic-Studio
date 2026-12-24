@@ -7,7 +7,7 @@ Please excuse me regarding the correct mathematical terms; I am unfortunately no
 
 # Rhomb Studio
 
-A small Blender add-on that builds a **Great Rhombic Triacontahedron** from 30 identical S-shaped plates. You shape a single plate, and the add-on places all 30 copies, gives them thickness with clean mitred joints, and can merge them into one solid that is ready for 3D printing.
+A small Blender add-on that builds S-plate sculptures in the spirit of George Hart's *Frabjous*. You shape one plate, and the add-on places all copies by polyhedral symmetry. It gives them thickness with clean mitred joints and can merge everything into one solid that is ready for 3D printing.
 
 - **Blender:** 4.2 or newer (tested on 4.5 LTS and 5.3)
 - **File:** `rtk_studio.py` (one file)
@@ -38,18 +38,24 @@ Plates never get welded. Wherever plates touch, the thickness is cut on a mitre:
 
 | Section | Control | What it does |
 |---|---|---|
-| Kontur (outline) | **Spitze gerade** (`s`) | Length of the straight segment at each tip. This sets point **T** on the rhombus edge. |
-| | **E auf Kante** (`e`) | Bézier handle **E**. It slides along the rhombus edge. |
-| | **W · x/y**, **C · x/y**, **F · x/y** | Free control points of the S-curve: inflection **W**, handle **C**, end handle **F**. |
-| | **Kurvenauflösung** | Number of curve segments, from 4 to 200. |
-| | **Kontur zurücksetzen** | Resets the outline to its default values. |
-| Dicke (thickness) | **Dicke** | Plate thickness, in model units. |
-| | **Gehrung auslaufen** | Blends the mitre offset at **T** smoothly into the curve. The value is a multiple of the offset; 0 gives a hard step, and 8–12 looks clean. |
-| | **innen / beiden Seiten / außen** | Grows the thickness inward, to both sides, or outward. |
-| | **Maßstab** | Overall scale. The rhombus is 2 × scale tall. |
-| | **Auto Smooth** + angle | Smooth shading, with edges above the angle kept sharp. It is reapplied on every change. |
-| Colour | **5 Gruppen / Einfarbig / Außen-Kante-Innen** | Colour by group (5 × 6 mutually orthogonal plates), in a single colour, or by face layer (outer, edge, inner). The layer colours can be edited in the panel. |
-| Output | **Druckversion erzeugen** | Makes a copy, `RTK_Stern_Druck`, with all plates merged by an exact boolean into one closed, manifold mesh. |
+| Presets | **Load preset…** | Lists your saved presets with their base form; click one to load it. |
+| | Name + **Save** / **Delete** | Saves all settings under the name, or deletes that preset. Presets are JSON files in Blender's user folder (`scripts/presets/rhomb_studio`) and work in every .blend file. |
+| | **Import / Export** | Exchange presets as `.json` files – the same format the HTML studio uses. |
+| Outline | **Straight tip** (`s`) | Length of the straight segment at each tip. This sets point **T** on the rhombus edge. |
+| | **Edge handle E** (`e`) | Bézier handle **E**. It slides along the rhombus edge. |
+| | **W, C, F · x/y** | Free control points: inflection **W**, handle **C**, end handle **F**. They scale with the rhombus width. |
+| | **Curve resolution** | Number of curve segments, from 4 to 200. |
+| Base | **Base** (dropdown) | **Cube · 6** (square, α = 90°), **Rhombic dodecahedron · 12** (α = 70.53°), **Triacontahedron · 30** (golden rhombus, α = 63.43°, the original), **Medial triacontahedron · 30** (slim rhombus, α = 41.81°, turned 90°; all star tips meet five-fold) and **Five cubes · 30** (30 squares forming the compound of five interlocked cubes). |
+| | **Plane distance D** + presets | Named presets, ordered from small to large D: **Star**, **Compound** or **Closed** (the plates meet and close the form), **Pierced** (plates pass through each other, no joints) and **Exploded** (plates float apart). The line below shows which state the current D gives; hover a button for details. |
+| | Joint info | How many points are shared by 2 or more plates, i.e. whether the plates still touch. |
+| Thickness | **Thickness**, **inward / both sides / outward** | Plate thickness and the side it grows to. |
+| | **Mitre run-out** | Blends the mitre offset at **T** smoothly into the curve, as a multiple of the offset. 0 gives a hard step; 8–12 looks clean. |
+| | **Scale** | Overall scale. The rhombus is 2 × scale tall. |
+| | **Auto Smooth** + angle | Smooth shading, with edges above the angle kept sharp. |
+| | **Colour** | **Groups** (mutually orthogonal plates), **Single**, or **Outer / Edge / Inner**. The layer colours are editable. |
+| Bevel | **Bevel edges** | Adds a Bevel modifier (`RTK_Bevel`, angle limit 30°) that rounds the plate edges. Use this instead of Subdivision Surface. |
+| | **Width / Segments** | Bevel width and number of segments. |
+| Output | **Create print version** | Makes the copy `RTK_Stern_Druck`, with all plates merged by an exact boolean into one closed, manifold mesh. |
 
 A warning appears if the outline crosses itself.
 
@@ -60,15 +66,18 @@ A warning appears if the outline crosses itself.
 
 ## Typical workflow
 
-1. Shape the outline with the sliders. Thickness 0 previews faster.
-2. Set **Dicke**, the direction, and **Gehrung auslaufen**.
-3. Click **Druckversion erzeugen**, then use *File › Export › STL* (selection only).
+1. Choose the base and D, then shape the outline. Thickness 0 previews faster.
+2. Set the thickness, the direction and the mitre run-out.
+3. Click **Create print version**, then use *File › Export › STL* (selection only).
 
 ## Tips
 
-- Everything is live and regenerated from the parameters. Don't edit `RTK_Stern` by hand, because the next slider change overwrites it.
-- For rendering, use `RTK_Stern` directly. Use the merged print version only for printing.
-- The companion **HTML studio** (`Rhombentriakontaeder-Studio3.html`) uses the same geometry, mitre and run-out. It adds a 2D profile editor plus STL/SVG export.
+- Everything is regenerated from the parameters. Don't edit `RTK_Stern` by hand, because the next change overwrites it.
+- **No Subdivision Surface.** Each plate face is one large n-gon, and OpenSubdiv can crash Blender on it. The add-on switches off any Subdivision modifier on `RTK_Stern` automatically and shows a warning; use **Bevel edges** instead.
+- With Bevel edges on, the print version takes more time and memory, especially at high curve resolution.
+- For rendering, use `RTK_Stern`. Use the merged print version only for printing.
+- The companion **HTML studio** (`Rhombentriakontaeder-Studio4.html`) covers the original 30-plate star with mitre and run-out, plus STL and SVG export. It saves presets in the browser and exports/imports the same JSON files: a preset from the browser loads 1:1 in Blender; a Blender preset with another base form or plane distance loads its outline and thickness in the browser.
+- Presets live per Blender version. After an upgrade, copy the `rhomb_studio` folder (button **Open preset folder** in the preset menu) or re-import the files.
 
 ## Blue Print
 
