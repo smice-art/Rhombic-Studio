@@ -1,0 +1,32 @@
+schema_version = "1.0.0"
+
+id = "swirlhedra"
+version = "1.0.0"
+name = "Swirlhedra"
+tagline = "S-plate sculptures on polyhedra, with mitred thickness for print"
+maintainer = "smice.art <ice.smice@gmail.com>"
+type = "add-on"
+
+website = "https://github.com/smice-art/Rhombic-Studio"
+
+tags = ["Add Mesh", "Modeling"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+copyright = [
+  "2026 smice.art",
+]
+
+[permissions]
+files = "Save, load, import and export presets as JSON files"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  "/tests/",
+]
