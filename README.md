@@ -3,7 +3,7 @@
 </p>
 
 # Info ⚠️
-Please excuse me regarding the correct mathematical terms; I am unfortunately not a mathematician, so they are sometimes certainly not correct. The Addon has a german language menu, please see the translation below to understand.
+Please excuse me regarding the correct mathematical terms; I am unfortunately not a mathematician, so they are sometimes certainly not correct. The Addon has a language switch menu.
 
 # Swirlhedra
 
